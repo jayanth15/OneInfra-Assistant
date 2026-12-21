@@ -1,0 +1,28 @@
+# Nixpacks config for the OneInfra frontend (TanStack Start + Vite 8).
+# Vite 8 requires Node >=20.19 / >=22.12 — pinned via .nvmrc (22) and
+# package.json engines. Deployed from the `frontend/` directory.
+
+[variables]
+APP_PORT = "3000"
+NODE_ENV = "production"
+
+[phases.setup]
+# No extra nixPkgs needed — the Node provider (from .nvmrc / engines) supplies
+# the correct Node runtime.
+
+[phases.install]
+cmds = [
+  # `npm install` (not `npm ci`): npm ci removes node_modules, which would
+  # rmdir the cache-mounted node_modules/.cache and fail with EBUSY.
+  # Install respects the package-lock.json for reproducible builds.
+  "npm install"
+]
+
+[phases.build]
+cmds = [
+  "npm run build"
+]
+dependsOn = ["install"]
+
+[start]
+cmd = "npm run start"
