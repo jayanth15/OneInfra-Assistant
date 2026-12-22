@@ -9,6 +9,7 @@ from app.api.routes import (
     delivery_areas,
     enquiries,
     health,
+    mcp_info,
     products,
     settings,
     users,
@@ -18,6 +19,7 @@ from app.api.routes import (
 
 api_router = APIRouter()
 api_router.include_router(health.router, tags=["health"])
+api_router.include_router(mcp_info.router)
 api_router.include_router(auth.router)
 api_router.include_router(agent.router)
 api_router.include_router(contacts.router)

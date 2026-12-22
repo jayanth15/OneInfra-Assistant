@@ -37,6 +37,8 @@ async def lifespan(_app: FastAPI) -> AsyncIterator[None]:
     from app.seed import seed_if_empty
 
     seed_if_empty()
+    from app.mcp_server import mcp_server
+
     sweeper = asyncio.create_task(
         session_store.sweep_expired(
             assistant_workflow.notify_expired,
@@ -45,12 +47,13 @@ async def lifespan(_app: FastAPI) -> AsyncIterator[None]:
         name="expired-session-sweeper",
     )
     retention = asyncio.create_task(_retention_sweep(), name="chat-retention-sweeper")
-    try:
-        yield
-    finally:
-        sweeper.cancel()
-        retention.cancel()
-        with suppress(asyncio.CancelledError):
-            await sweeper
-            await retention
-        await whatsapp_sender.close()
+    async with mcp_server.session_manager.run():
+        try:
+            yield
+        finally:
+            sweeper.cancel()
+            retention.cancel()
+            with suppress(asyncio.CancelledError):
+                await sweeper
+                await retention
+            await whatsapp_sender.close()

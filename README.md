@@ -75,6 +75,35 @@ Set the following in `backend/.env` (see `.env.example`):
 - `WHATSAPP_PROVIDER=cloud` + `WHATSAPP_ACCESS_TOKEN`, `WHATSAPP_PHONE_NUMBER_ID`, `WHATSAPP_VERIFY_TOKEN` to use Meta WhatsApp Cloud API instead
 - `AGENT_MODEL=test` for the deterministic test model, or an OpenRouter model for real replies
 - `PROD_DB=true` + `DATABASE_URL` for Postgres (defaults to local SQLite in `backend/data/oneinfra.db`)
+- `MCP_API_TOKEN` — Bearer token protecting the `/mcp` endpoint in production (leave blank locally to disable auth)
+
+## MCP server
+
+The backend includes a Model Context Protocol server (Streamable HTTP + stdio) for managing production data from an MCP client/chat:
+
+- **HTTP endpoint:** `https://csb.onecorestack.com/mcp` (local: `http://localhost:8000/mcp`)
+- **Auth:** set `MCP_API_TOKEN` in `backend/.env` / Dokploy env, then send `Authorization: Bearer <MCP_API_TOKEN>` (or `X-API-Key`)
+- **Stdio:** `python -m app.mcp_server` from `backend/`
+- **Info endpoint:** `GET /api/v1/mcp/info` (requires staff login)
+
+Example MCP client config:
+
+```json
+{
+  "mcpServers": {
+    "oneinfra-assistant": {
+      "url": "https://csb.onecorestack.com/mcp",
+      "headers": {
+        "Authorization": "Bearer <MCP_API_TOKEN>"
+      }
+    }
+  }
+}
+```
+
+Tools (21): `get_dashboard_summary`, `get_company_info`, `update_company_info`, `list_products`, `get_product`, `create_product`, `update_product`, `delete_product`, `list_delivery_areas`, `add_delivery_area`, `update_delivery_area`, `delete_delivery_area`, `list_enquiries`, `create_enquiry`, `update_enquiry`, `list_complaints`, `create_complaint`, `update_complaint`, `list_contacts`, `get_chat_history`, `send_whatsapp_message`.
+
+Writes go directly to the production database; `send_whatsapp_message` sends via the live Gupshup sender and saves the message to chat history.
 
 ## Tests
 

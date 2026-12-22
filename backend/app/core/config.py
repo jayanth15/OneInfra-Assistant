@@ -34,6 +34,10 @@ class Settings(BaseSettings):
 
     agent_model: str = "test"
 
+    # Optional Bearer token protecting the /mcp Streamable HTTP endpoint.
+    # Leave blank to disable auth locally; always set in production.
+    mcp_api_token: str = ""
+
     gupshup_api_key: str = ""
     gupshup_app_name: str = ""
     gupshup_source_number: str = ""
