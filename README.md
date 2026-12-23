@@ -49,7 +49,7 @@ Any inbound WhatsApp message auto-starts the assistant (no trigger word needed).
 
 Seed data (from OneInfra's current price list):
 
-- **11 materials** — M-Sand (Double Washed), P-Sand, Crusher Dust, 12mm Chips, 20mm Jelly Stones, 20mm Blue Metal (Grade A), 25mm Aggregate, 40mm Gravel (HBG), WMM, Bricks and Cement — with per-unit pricing, optional `price_per_ton` for ton-based materials, and per-load details (`load_label`, `load_quantity`, `load_price`) for every product. Bricks are sold per brick and Cement per 50 kg bag (no per-ton price).
+- **13 materials** — M-Sand (Double Washed), P-Sand, Crusher Dust, 12mm Chips, 20mm Jelly Stones, 20mm Blue Metal (Grade A), 25mm Aggregate, 40mm Gravel (HBG), WMM, Red Bricks, Flyash Brick, AAC Block and Cement — with per-unit pricing, optional `price_per_ton` for ton-based materials, and per-load details (`load_label`, `load_quantity`, `load_price`) for every product. Bricks are sold per brick, AAC Block per 10-inch block and Cement per 50 kg bag (no per-ton price).
 - **202 Chennai delivery areas** — all major Chennai localities, suburbs and OMR / ECR / GST Road areas with pincodes (sourced from India Post PIN code listings and Chennai neighbourhood lists), including Tambaram, Velachery, Porur, Medavakkam, Guduvanchery, OMR, Sholinganallur, ECR, Ambattur, Avadi, Anna Nagar, Poonamallee, Madipakkam and Perambur.
 
 Prices exclude transport; transport is quoted separately by delivery area (the assistant is instructed never to invent transport charges).

@@ -56,7 +56,7 @@ class ApiTests(unittest.TestCase):
         headers = {"Authorization": f"Bearer {token}"}
         res = self.client.get("/api/v1/products", headers=headers)
         self.assertEqual(res.status_code, 200)
-        self.assertGreaterEqual(len(res.json()), 11)
+        self.assertGreaterEqual(len(res.json()), 13)
 
         # Seeded M-Sand carries per-unit, per-ton and per-load pricing.
         msand = next(p for p in res.json() if p["name"] == "M-Sand (Double Washed)")
@@ -66,12 +66,23 @@ class ApiTests(unittest.TestCase):
         self.assertEqual(msand["load_price"], 16875.0)
 
         # Bricks and Cement have no per-ton price but do have load pricing.
-        bricks = next(p for p in res.json() if p["name"] == "Bricks")
+        red_bricks = next(p for p in res.json() if p["name"] == "Red Bricks")
+        flyash = next(p for p in res.json() if p["name"] == "Flyash Brick")
+        aac = next(p for p in res.json() if p["name"] == "AAC Block")
         cement = next(p for p in res.json() if p["name"] == "Cement")
-        self.assertEqual(bricks["price_per_ton"], 0.0)
+        self.assertEqual(red_bricks["price_per_ton"], 0.0)
         self.assertEqual(cement["price_per_ton"], 0.0)
         self.assertEqual(cement["unit"], "1 bag (50 kg)")
-        self.assertTrue(bricks["load_label"] and bricks["load_price"] > 0)
+        self.assertEqual(red_bricks["price"], 12.5)
+        self.assertEqual(red_bricks["load_quantity"], 3000.0)
+        self.assertEqual(red_bricks["load_price"], 37500.0)
+        self.assertEqual(flyash["price"], 9.5)
+        self.assertEqual(flyash["load_quantity"], 3000.0)
+        self.assertEqual(flyash["load_price"], 27500.0)
+        self.assertEqual(aac["price"], 95.0)
+        self.assertEqual(aac["load_quantity"], 500.0)
+        self.assertEqual(aac["load_price"], 45000.0)
+        self.assertIn("10 inch", aac["unit"])
         self.assertTrue(cement["load_label"] and cement["load_price"] > 0)
 
         created = self.client.post(
